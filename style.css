@@ -1,0 +1,144 @@
+@font-face {
+  font-family: Newsreader;
+  src: url("assets/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --paper: #faf9f4;
+  --ink: #353933;
+  --heading: #1e2721;
+  --green: #285c48;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 clamp(1.08rem, 0.95rem + 0.35vw, 1.25rem)/1.6 "DM Sans", sans-serif;
+  letter-spacing: -0.012em;
+}
+
+main {
+  width: min(36rem, 100% - 3rem);
+  margin: auto;
+  padding: clamp(3rem, 8vh, 7rem) 0 2rem;
+}
+
+h1 {
+  font: 440 clamp(3.75rem, 3rem + 2.4vw, 5.25rem)/1 Newsreader, Georgia, serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.25em -0.035em;
+  color: var(--heading);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+a {
+  color: var(--green);
+  font-weight: 525;
+  text-underline-offset: 0.19em;
+  text-decoration: underline 1px color-mix(in srgb, currentColor 42%, transparent);
+}
+
+a:hover, a:focus-visible {
+  text-decoration: underline 1.5px;
+}
+
+a:focus-visible {
+  outline: 2px solid;
+  outline-offset: 4px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.8em;
+  margin-top: 1.65em;
+  font-size: 0.93em;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.32em;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav svg {
+  width: 0.83em;
+  height: 0.83em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.range {
+  --panorama: max(100vw, min(200vw, 52rem));
+  overflow: hidden;
+  max-height: calc(var(--panorama) * 0.275);
+  mask-image: linear-gradient(transparent, black 5%);
+  mix-blend-mode: multiply;
+  opacity: 0.68;
+  pointer-events: none;
+}
+
+/* Center the three Flatirons on phones and show the full meadow on desktop. */
+.range img {
+  display: block;
+  width: var(--panorama);
+  margin-left: calc((100% - var(--panorama)) * 0.64);
+  height: auto;
+  margin-top: calc(var(--panorama) * -0.058);
+}
+
+@media (min-width: 60rem) {
+  .range {
+    max-height: clamp(24vw, 42.5svh, 27.5vw);
+    margin-top: -5vw;
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 48rem) {
+  main {
+    padding: 2.5rem 0 1rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #18201d;
+    --ink: #dbded7;
+    --heading: #faf8f0;
+    --green: #a3cbb2;
+  }
+
+  .range {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+    opacity: 0.54;
+  }
+}

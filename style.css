@@ -13,10 +13,11 @@
 }
 
 :root {
-  --paper: #faf9f4;
-  --ink: #353933;
-  --heading: #1e2721;
-  --green: #285c48;
+  --paper: #f3f3f1;
+  --ink: #323232;
+  --heading: #131313;
+  --link: #101010;
+  --mountain: #272727;
 }
 
 body {
@@ -54,10 +55,10 @@ p + p {
 }
 
 a {
-  color: var(--green);
+  color: var(--link);
   font-weight: 525;
   text-underline-offset: 0.19em;
-  text-decoration: underline 1px color-mix(in srgb, currentColor 42%, transparent);
+  text-decoration: underline 1px;
 }
 
 a:hover, a:focus-visible {
@@ -101,8 +102,9 @@ nav svg {
   overflow: hidden;
   max-height: calc(var(--panorama) * 0.275);
   mask-image: linear-gradient(transparent, black 5%);
+  background: var(--mountain);
   mix-blend-mode: multiply;
-  opacity: 0.68;
+  opacity: 0.82;
   pointer-events: none;
 }
 
@@ -113,6 +115,8 @@ nav svg {
   margin-left: calc((100% - var(--panorama)) * 0.64);
   height: auto;
   margin-top: calc(var(--panorama) * -0.058);
+  filter: grayscale(1);
+  mix-blend-mode: screen;
 }
 
 @media (min-width: 60rem) {
@@ -130,15 +134,20 @@ nav svg {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #18201d;
-    --ink: #dbded7;
-    --heading: #faf8f0;
-    --green: #a3cbb2;
+    --paper: #181818;
+    --ink: #d0d0cf;
+    --heading: #f8f8f7;
+    --link: #fff;
+    --mountain: #bbb;
   }
 
   .range {
-    filter: invert(1) hue-rotate(180deg);
     mix-blend-mode: screen;
-    opacity: 0.54;
+    opacity: 0.65;
+  }
+
+  .range img {
+    filter: grayscale(1) invert(1);
+    mix-blend-mode: multiply;
   }
 }

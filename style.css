@@ -38,11 +38,35 @@ main {
   padding: clamp(3rem, 8vh, 7rem) 0 2rem;
 }
 
+h1, h2 {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 440;
+  color: var(--heading);
+}
+
 h1 {
-  font: 440 clamp(3.75rem, 3rem + 2.4vw, 5.25rem)/1 Newsreader, Georgia, serif;
+  font-size: clamp(3.75rem, 3rem + 2.4vw, 5.25rem);
+  line-height: 1;
   letter-spacing: -0.035em;
   margin: 0 0 0.25em -0.035em;
-  color: var(--heading);
+}
+
+h2 {
+  font-size: 1.65em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 1.5em 0 0.45em;
+  text-wrap: balance;
+}
+
+ul {
+  padding-left: 1.1em;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+li + li {
+  margin-top: 0.35em;
 }
 
 p {
